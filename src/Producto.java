@@ -1,11 +1,13 @@
+import java.lang.classfile.constantpool.DoubleEntry;
+
 public class Producto {
     private String codigo;
     private String nombre;
-    private int precio;
+    private Double precio;
     private int stock;
 
     // constructor
-    public Producto(String nombre, String codigo, int precio, int stock) {
+    public Producto(String nombre, String codigo, Double precio, int stock) {
         this.codigo = codigo;
         this.nombre = nombre;
         this.precio = precio;
@@ -21,7 +23,7 @@ public class Producto {
         return nombre;
     }
 
-    public int getPrecio() {
+    public Double getPrecio() {
         return precio;
     }
 
@@ -39,13 +41,21 @@ public class Producto {
         }
     }
 
-    public static void productoToString(String nombre, String codigo, int precio, int stock) {
-        System.out.println("\nNombre: " + nombre + "\nCodigo: " + codigo + "\nPrecio: " + precio + "\nStock: " + stock);
+    public boolean reponerUnidades(int cantidad) {
+        if (cantidad >= 0 && cantidad < stock) {
+            stock += cantidad;
+            return true;
+        } else {
+            return false;
+        }
     }
 
-    public static int listadoProductos(int cantidad, int stock) {
-        if (cantidad >= 0) {
-
+    public boolean venderUnidades(int cantidad) {
+        if (cantidad <= stock && cantidad > 0) {
+            stock -= cantidad;
+            return true;
+        } else {
+            return false;
         }
     }
 
