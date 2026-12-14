@@ -40,7 +40,6 @@ public class App {
                     System.out.println("Nombre de el producto");
                     String nombre2 = read.nextLine();
 
-                    p
                     break;
             }
         }

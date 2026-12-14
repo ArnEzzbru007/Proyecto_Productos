@@ -43,10 +43,10 @@ public class Producto {
         System.out.println("\nNombre: " + nombre + "\nCodigo: " + codigo + "\nPrecio: " + precio + "\nStock: " + stock);
     }
 
-    public static int listadoProductos(int cantidad, int stock) {
-        if (cantidad >= 0) {
+    // public static int listadoProductos(int cantidad, int stock) {
+    // if (cantidad >= 0) {
 
-        }
-    }
+    // }
+    // }
 
 }
