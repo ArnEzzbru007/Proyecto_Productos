@@ -1,5 +1,3 @@
-import java.lang.classfile.constantpool.DoubleEntry;
-
 public class Producto {
     private String codigo;
     private String nombre;
@@ -59,4 +57,21 @@ public class Producto {
         }
     }
 
+    public double aplicarDescuento(int descuento) {
+        double discount = precio - (precio * (descuento / 100));
+        return discount;
+    }
+
+    public boolean hayStock(int stock) {
+        if (stock > 0) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    public double valorStock(int stock, double precio) {
+        double valor = precio * stock;
+        return valor;
+    }
 }
