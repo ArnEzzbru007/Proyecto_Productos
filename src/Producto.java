@@ -31,8 +31,8 @@ public class Producto {
 
     // setter
 
-    public boolean setPrecio(int precio) {
-        if (precio >= 0) {
+    public boolean setPrecio(Double precio) {
+        if (precio > 0) {
             return true;
         } else {
             return false;
@@ -40,16 +40,12 @@ public class Producto {
     }
 
     public boolean reponerUnidades(int cantidad) {
-        if (cantidad >= 0 && cantidad < stock) {
+        if (cantidad >= 0 && cantidad <= stock) {
             stock += cantidad;
             return true;
         } else {
             return false;
         }
-    }
-
-    public static void productoToString(String nombre, String codigo, int precio, int stock) {
-        System.out.println("\nNombre: " + nombre + "\nCodigo: " + codigo + "\nPrecio: " + precio + "\nStock: " + stock);
     }
 
     public boolean venderUnidades(int cantidad) {

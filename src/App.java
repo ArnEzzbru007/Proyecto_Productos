@@ -4,9 +4,7 @@ public class App {
     public static void main(String[] args) {
         Scanner read = new Scanner(System.in);
         int opcion = 1;
-        System.out.println("Cantidad de productos que se puede tener en la tienda");
-        int cantidad = read.nextInt();
-        read.nextLine();
+        int cantidad = 50;
         Producto[] listaProductoTienda = new Producto[cantidad];
         int contador = 0;
         String code = "";
