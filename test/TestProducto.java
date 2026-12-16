@@ -9,7 +9,7 @@ public class TestProducto {
         Producto prueba = new Producto("Alejandro Aaron", "A001", 25.0, 10);
         assertEquals("Alejandro Aaron", prueba.getNombre());
         assertEquals("A001", prueba.getCodigo());
-        assertEquals(25.0, prueba.getPrecio(), 0.001);
+        assertEquals(25.0, prueba.getPrecio());
         assertEquals(10, prueba.getStock());
     }
 
@@ -17,8 +17,9 @@ public class TestProducto {
     void vender() {
         Producto prueba = new Producto("Alejandro Aaron", "A001", 25.0, 10);
         assertTrue(prueba.venderUnidades(5));
-        assertTrue(prueba.venderUnidades(10));
+        assertTrue(prueba.venderUnidades(5));
         assertFalse(prueba.venderUnidades(20));
+        assertFalse(prueba.venderUnidades(0));
         assertFalse(prueba.venderUnidades(-10));
 
     }
@@ -35,7 +36,7 @@ public class TestProducto {
     @Test
     void setPrecio() {
         Producto prueba = new Producto("Alejandro Aaron", "A001", 25.0, 10);
-        assertTrue(prueba.setPrecio(22.0));
+        assertTrue(prueba.setPrecio(2.0));
         assertFalse(prueba.setPrecio(0.0));
         assertFalse(prueba.setPrecio(-15.0));
     }
@@ -45,6 +46,24 @@ public class TestProducto {
         Producto prueba = new Producto("Alejandro Aaron", "A001", 20.0, 10);
         assertEquals(15.0, prueba.aplicarDescuento(25));
 
+        Producto prueba2 = new Producto("Alejandro Aaron", "A001", 20.0, 10);
+        assertEquals(20.0, prueba2.aplicarDescuento(0));
+
+        Producto prueba3 = new Producto("Alejandro Aaron", "A001", 20.0, 10);
+        assertEquals(0.0, prueba3.aplicarDescuento(100));
     }
 
+    @Test
+    void hayStock() {
+        Producto prueba = new Producto("Alejandro Aaron", "A001", 20.0, 10);
+        assertTrue(prueba.hayStock(1));
+        Producto prueba2 = new Producto("Alejandro Aaron", "A001", 20.0, 10);
+        assertFalse(prueba2.hayStock(0));
+    }
+
+    @Test
+    void calcularValorStock() {
+        Producto prueba = new Producto("Alejandro Aaron", "A001", 20.0, 10);
+        assertEquals(200.0, prueba.valorStock(10, 20.0));
+    }
 }

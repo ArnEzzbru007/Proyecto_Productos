@@ -58,7 +58,7 @@ public class Producto {
     }
 
     public double aplicarDescuento(int descuento) {
-        double discount = precio - (precio * (descuento / 100));
+        double discount = precio - (precio * (descuento / 100.0));
         return discount;
     }
 
