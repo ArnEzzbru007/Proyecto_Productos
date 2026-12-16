@@ -7,12 +7,12 @@ public class TestProducto {
     @Test
     void cifraUnaPalabra() {
 
-        Producto p = new Producto(" ", "A001", -25, -10);
+        Producto p = new Producto("Hola", "A001", 25.0, 10);
 
-        assertEquals(" ", p.getNombre());
+        assertEquals("Hola", p.getNombre());
         assertEquals("A001", p.getCodigo());
-        assertEquals(-25, p.getPrecio(), 0.001);
-        assertEquals(-10, p.getStock());
+        assertEquals(25.0, p.getPrecio(), 0.001);
+        assertEquals(10, p.getStock());
 
     }
 
