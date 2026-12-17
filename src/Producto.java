@@ -40,7 +40,7 @@ public class Producto {
     }
 
     public boolean reponerUnidades(int cantidad) {
-        if (cantidad >= 0 && cantidad <= stock) {
+        if (cantidad > 0) {
             stock += cantidad;
             return true;
         } else {
@@ -62,7 +62,6 @@ public class Producto {
             double discount = precio - (precio * (descuento / 100.0));
             this.precio = discount;
             return true;
-
         }
         return false;
     }
