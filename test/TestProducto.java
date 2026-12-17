@@ -44,13 +44,16 @@ public class TestProducto {
     @Test
     void aplicarDescuento() {
         Producto prueba = new Producto("Alejandro Aaron", "A001", 20.0, 10);
-        assertEquals(15.0, prueba.aplicarDescuento(25));
+        assertTrue(prueba.aplicarDescuento(25));
+        assertEquals(15.0, prueba.getPrecio());
 
         Producto prueba2 = new Producto("Alejandro Aaron", "A001", 20.0, 10);
-        assertEquals(20.0, prueba2.aplicarDescuento(0));
+        assertTrue(prueba2.aplicarDescuento(0));
+        assertEquals(20.0, prueba2.getPrecio());
 
         Producto prueba3 = new Producto("Alejandro Aaron", "A001", 20.0, 10);
-        assertEquals(0.0, prueba3.aplicarDescuento(100));
+        assertTrue(prueba3.aplicarDescuento(100));
+        assertEquals(0.0, prueba3.getPrecio());
     }
 
     @Test

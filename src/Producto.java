@@ -57,9 +57,14 @@ public class Producto {
         }
     }
 
-    public double aplicarDescuento(int descuento) {
-        double discount = precio - (precio * (descuento / 100.0));
-        return discount;
+    public boolean aplicarDescuento(int descuento) {
+        if (descuento >= 0 && descuento <= 100) {
+            double discount = precio - (precio * (descuento / 100.0));
+            this.precio = discount;
+            return true;
+
+        }
+        return false;
     }
 
     public boolean hayStock(int stock) {
