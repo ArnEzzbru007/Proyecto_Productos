@@ -25,9 +25,9 @@ public class App {
                     for (Producto producto : listaProductoTienda) {
                         if (producto != null) {
                             System.out.println("\nNombre del producto: " + producto.getNombre());
-                            System.out.println("\nCodigo del producto: " + producto.getCodigo());
-                            System.out.println("\nPrecio del producto: " + producto.getPrecio());
-                            System.out.println("\nUnidades en Stock del producto: " + producto.getStock());
+                            System.out.println("Codigo del producto: " + producto.getCodigo());
+                            System.out.println("Precio del producto: " + producto.getPrecio());
+                            System.out.println("Unidades en Stock del producto: " + producto.getStock());
                         }
                     }
                     break;
@@ -37,6 +37,17 @@ public class App {
                     String nombre = read.nextLine();
                     System.out.println("Codigo");
                     String codigo = read.nextLine();
+
+                    if (contador > 0) {
+                        for (int i = 0; i < listaProductoTienda.length; i++) {
+                            while (listaProductoTienda[i] != null
+                                    && listaProductoTienda[i].getCodigo().equals(codigo)) {
+                                System.out.println("ERROR NO PUEDES TENER EL MISMO CODIGO");
+                                codigo = read.nextLine();
+                            }
+                        }
+                    }
+
                     System.out.println("Precio");
                     Double precio = read.nextDouble();
                     read.nextLine();
@@ -49,18 +60,30 @@ public class App {
                     break;
 
                 case 3:
+                    System.out.println("Dame el codigo de el producto");
+                    code = read.nextLine();
                     System.out.println("Dame la cantidad de Unidades a vender");
                     cantidad = read.nextInt();
                     read.nextLine();
-                    System.out.println("Dame el codigo de el producto");
-                    code = read.nextLine();
 
+                    boolean productoVendido = false;
                     for (int i = 0; i < listaProductoTienda.length; i++) {
                         if (listaProductoTienda[i] != null && listaProductoTienda[i].getCodigo().equals(code)) {
                             listaProductoTienda[i].venderUnidades(cantidad);
-                            System.out.println(listaProductoTienda[i].getStock());
+                            productoVendido = true;
+                            if (listaProductoTienda[i].getStock() == 1) {
+                                System.out.println(
+                                        "Te queda solo : " + listaProductoTienda[i].getStock()
+                                                + " unidad de tu producto");
+                            } else {
+                                System.out.println(
+                                        "Te quedan: " + listaProductoTienda[i].getStock() + " unidades de tu producto");
+                            }
                             break;
                         }
+                    }
+                    if (productoVendido == false) {
+                        System.out.println("ERROR");
                     }
                     break;
 
@@ -73,7 +96,8 @@ public class App {
                     for (int i = 0; i < listaProductoTienda.length; i++) {
                         if (listaProductoTienda[i] != null && listaProductoTienda[i].getCodigo().equals(code)) {
                             listaProductoTienda[i].reponerUnidades(cantidad);
-                            System.out.println(listaProductoTienda[i].getStock());
+                            System.out.println(
+                                    "Ahora tienes: " + listaProductoTienda[i].getStock() + " productos en tu tienda");
                             break;
                         }
                     }
@@ -85,10 +109,10 @@ public class App {
                     code = read.nextLine();
                     System.out.println("Introduce el % de descuento");
                     int descuento = read.nextInt();
-
                     for (int i = 0; i < listaProductoTienda.length; i++) {
                         if (listaProductoTienda[i] != null && listaProductoTienda[i].getCodigo().equals(code)) {
-                            System.out.println(listaProductoTienda[i].aplicarDescuento(descuento));
+                            System.out.println("Ahora tu producto vale: "
+                                    + listaProductoTienda[i].aplicarDescuento(descuento) + " €");
                             break;
                         }
                     }
@@ -97,8 +121,17 @@ public class App {
                 case 6:
                     System.out.println("Dame el codigo del producto");
                     code = read.nextLine();
+
                     for (int i = 0; i < listaProductoTienda.length; i++) {
-                        if (listaProductoTienda[i].getCodigo().equals(code)) {
+                        while (listaProductoTienda[i] != null
+                                && !listaProductoTienda[i].getCodigo().equals(code) == true) {
+                            System.out.println("Este codigo no existe introduzca otro codigo porfavor");
+                            code = read.nextLine();
+                        }
+                    }
+
+                    for (int i = 0; i < listaProductoTienda.length; i++) {
+                        if (listaProductoTienda[i] != null && listaProductoTienda[i].getCodigo().equals(code)) {
                             precio = listaProductoTienda[i].getPrecio();
                             stock = listaProductoTienda[i].getStock();
                             System.out.println(listaProductoTienda[i].valorStock(stock, precio));
