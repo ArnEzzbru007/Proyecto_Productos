@@ -45,6 +45,7 @@ public class App {
                     read.nextLine();
 
                     listaProductoTienda[contador] = new Producto(nombre, codigo, precio, stock);
+                    contador++;
                     break;
 
                 case 3:
@@ -55,10 +56,10 @@ public class App {
                     code = read.nextLine();
 
                     for (int i = 0; i < listaProductoTienda.length; i++) {
-                        if (listaProductoTienda[i].getCodigo().equals(code)) {
+                        if (listaProductoTienda[i] != null && listaProductoTienda[i].getCodigo().equals(code)) {
                             listaProductoTienda[i].venderUnidades(cantidad);
-                        } else {
-                            System.out.println("Este codigo de producto no esta dentro del listado de productos");
+                            System.out.println(listaProductoTienda[i].getStock());
+                            break;
                         }
                     }
                     break;
@@ -70,10 +71,10 @@ public class App {
                     cantidad = read.nextInt();
 
                     for (int i = 0; i < listaProductoTienda.length; i++) {
-                        if (listaProductoTienda[i].getCodigo().equals(code)) {
+                        if (listaProductoTienda[i] != null && listaProductoTienda[i].getCodigo().equals(code)) {
                             listaProductoTienda[i].reponerUnidades(cantidad);
-                        } else {
-                            System.out.println("Este codigo de producto no esta dentro del listado de productos");
+                            System.out.println(listaProductoTienda[i].getStock());
+                            break;
                         }
                     }
                     break;
@@ -86,10 +87,9 @@ public class App {
                     int descuento = read.nextInt();
 
                     for (int i = 0; i < listaProductoTienda.length; i++) {
-                        if (listaProductoTienda[i].getCodigo().equals(code)) {
-                            listaProductoTienda[i].aplicarDescuento(descuento);
-                        } else {
-                            System.out.println("Este codigo de producto no esta dentro del listado de productos");
+                        if (listaProductoTienda[i] != null && listaProductoTienda[i].getCodigo().equals(code)) {
+                            System.out.println(listaProductoTienda[i].aplicarDescuento(descuento));
+                            break;
                         }
                     }
                     break;
@@ -101,16 +101,13 @@ public class App {
                         if (listaProductoTienda[i].getCodigo().equals(code)) {
                             precio = listaProductoTienda[i].getPrecio();
                             stock = listaProductoTienda[i].getStock();
-                            listaProductoTienda[i].valorStock(stock, precio);
-                        } else {
-                            System.out.println("Este codigo de producto no esta dentro del listado de productos");
+                            System.out.println(listaProductoTienda[i].valorStock(stock, precio));
+                            break;
                         }
                     }
                     break;
             }
-            contador++;
         }
-
         read.close();
     }
 }
