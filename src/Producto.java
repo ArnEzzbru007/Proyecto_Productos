@@ -40,7 +40,7 @@ public class Producto {
     }
 
     public boolean reponerUnidades(int cantidad) {
-        if (cantidad >= 0 && cantidad <= stock) {
+        if (cantidad >= 0) {
             stock += cantidad;
             return true;
         } else {

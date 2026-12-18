@@ -10,6 +10,7 @@ public class App {
         String code = "";
         boolean codigoValido = false;
         while (opcion > 0) {
+            System.out.println("\n-----------MENU-----------");
             System.out.println(
                     "\n1. Listar productos\r\n" + //
                             "2. Añadir producto\r\n" + //
@@ -25,7 +26,7 @@ public class App {
                 case 1:
                     for (Producto producto : listaProductoTienda) {
                         if (producto != null) {
-                            System.out.println("----------INFORMACION----------");
+                            System.out.println("\n----------INFORMACION----------");
                             System.out.println("\nNombre del producto: " + producto.getNombre());
                             System.out.println("Codigo del producto: " + producto.getCodigo());
                             System.out.println("Precio del producto: " + producto.getPrecio());
@@ -119,8 +120,9 @@ public class App {
                     codigoValido = false;
                     for (int i = 0; i < listaProductoTienda.length; i++) {
                         if (listaProductoTienda[i] != null && listaProductoTienda[i].getCodigo().equals(code)) {
+                            listaProductoTienda[i].aplicarDescuento(descuento);
                             System.out.println("Ahora tu producto vale: "
-                                    + listaProductoTienda[i].aplicarDescuento(descuento) + " €");
+                                    + listaProductoTienda[i].getPrecio() + " euros");
                             codigoValido = true;
                             break;
                         } else {
